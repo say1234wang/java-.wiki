@@ -114,16 +114,83 @@ java.lang.reflect包中有三个类，其中Method、Constructor分别用于描�
     public Object invoke(Object proxy, Method method, Object[] args) throws Throwable {
 
         //通过method可以得到调用方法的名字
-        log(method.getName());
+        log(method.getName());//这里log是一个已经声明的函数
 
         Object result = method.invoke(interface,args);
         return result;
     }
 
 
+## 4、反射
 
+1. Class类
+  1. 在java中，除了int等基本数据类型，其他的类型全都是class，而class是由JVM在执行过程中动态加载的。JVM在第一次读取到一种class类型时，将其加载进内存。
+每加载一种class，JVM就为其创建一个Class类型的实例，并关联起来。这里的Class类型是一个名叫Class的class，它只能由JVM创建。
+  由于JVM为每个加载的class创建了对应的Class实例，并在实例中保存了该class的所有信息，通过获取了某个Class实例，我们就可以获取到该实例对应的class的所有信息。
+  这种通过Class实例获取class信息的方法称为反射（Reflection）。
 
+  2. 关于获取class信息的三种方法：
+  * 通过实例获取
+    Person person = new Person();
+    Class c1 = person.getClass();
 
+  * 通过forname获得
+    Class c2 = Class.forname("包名.类名");
 
+  * 通过类名.class获得
+    Class c3 = Person.class;
+
+  3. JVM在执行Java程序的时候，并不是一次性把所有用到的class全部加载到内存，而是第一次需要用到class时才加载。
+
+2. 访问字段
+
+  1. 如何通过Class实例获取字段信息。Class类提供了以下几个方法来获取字段：
+> Field getField(name)：根据字段名获取某个public的field（包括父类）
+
+> Field getDeclaredField(name)：根据字段名获取当前类的某个field（不包括父类）
+
+> Field[] getFields()：获取所有public的field（包括父类）
+
+> Field[] getDeclaredFields()：获取当前类的所有field（不包括父类）
+
+  2. 利用反射拿到字段的一个Field实例，其中个Field对象包含了一个字段的所有信息：
+
+> getName()：返回字段名称，例如，"name"；
+
+> getType()：返回字段类型，也是一个Class实例，例如，String.class；
+
+> getModifiers()：返回字段的修饰符，它是一个int，不同的bit表示不同的含义。
+
+3. 调用方法
+  
+  1. 通过Class实例获取所有Method信息。Class类提供了以下几个方法来获取Method：
+
+> Method getMethod(name, Class...)：获取某个public的Method（包括父类）
+
+> Method getDeclaredMethod(name, Class...)：获取当前类的某个Method（不包括父类）,此时可以获取private等method
+
+> Method[] getMethods()：获取所有public的Method（包括父类）
+
+> Method[] getDeclaredMethods()：获取当前类的所有Method（不包括父类）
+  
+  2. 通过反射，对获得的Method对象进行调用
+  例如：
+    public class Main {
+       public static void main(String[] args) throws Exception {
+          // String对象:
+          String s = "Hello world";
+          // 获取String substring(int)方法，参数为int:
+          Method m = String.class.getMethod("substring", int.class);
+          // 在s对象上调用该方法并获取结果:
+          String r = (String) m.invoke(s, 6);
+          // 打印调用结果:
+          System.out.println(r);
+      }
+  }
+
+这里调用了getMethod获取substring函数，并通过反射调用在s字符串上。
+值得注意的是，若反射调用的方法是非public类，则需要添加一个 method.setAccessible(true)，之后再调用，其中method是通过getMethod()
+函数获取的方法。
+ 
 
 
