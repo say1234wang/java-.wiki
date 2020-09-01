@@ -125,7 +125,7 @@ java.lang.reflect包中有三个类，其中Method、Constructor分别用于描�
 
 ## 4、反射
 
-1. Class类
+### 1. Class类
   1. 在java中，除了int等基本数据类型，其他的类型全都是class，而class是由JVM在执行过程中动态加载的。JVM在第一次读取到一种class类型时，将其加载进内存。
 每加载一种class，JVM就为其创建一个Class类型的实例，并关联起来。这里的Class类型是一个名叫Class的class，它只能由JVM创建。
   由于JVM为每个加载的class创建了对应的Class实例，并在实例中保存了该class的所有信息，通过获取了某个Class实例，我们就可以获取到该实例对应的class的所有信息。
@@ -144,7 +144,7 @@ java.lang.reflect包中有三个类，其中Method、Constructor分别用于描�
 
   3. JVM在执行Java程序的时候，并不是一次性把所有用到的class全部加载到内存，而是第一次需要用到class时才加载。
 
-2. 访问字段
+### 2. 访问字段
 
   1. 如何通过Class实例获取字段信息。Class类提供了以下几个方法来获取字段：
 > Field getField(name)：根据字段名获取某个public的field（包括父类）
@@ -163,7 +163,7 @@ java.lang.reflect包中有三个类，其中Method、Constructor分别用于描�
 
 > getModifiers()：返回字段的修饰符，它是一个int，不同的bit表示不同的含义。
 
-3. 调用方法
+### 3. 调用方法
   
   1. 通过Class实例获取所有Method信息。Class类提供了以下几个方法来获取Method：
 
