@@ -48,7 +48,9 @@
 
 public Object invoke(Object proxy, Method method, Object[] args)throws Throwable;
 > 第一个参数表示代理对象的引用
+
 > 第二个参数表示调用代理实例里的方法，用于代理类调用接口函数时使用。
+
 > 第三个参数表示调用args一个对象数组，其中包含在代理实例的方法调用中传递的参数的值；即方法中包含的参数
 
 4.关于Proxy类
@@ -175,18 +177,21 @@ java.lang.reflect包中有三个类，其中Method、Constructor分别用于描�
   
   2. 通过反射，对获得的Method对象进行调用
   例如：
+
     public class Main {
-       public static void main(String[] args) throws Exception {
-          // String对象:
-          String s = "Hello world";
-          // 获取String substring(int)方法，参数为int:
-          Method m = String.class.getMethod("substring", int.class);
-          // 在s对象上调用该方法并获取结果:
-          String r = (String) m.invoke(s, 6);
-          // 打印调用结果:
-          System.out.println(r);
-      }
-  }
+    public static void main(String[] args) throws Exception {
+        // String对象:
+        String s = "Hello world";
+        // 获取String substring(int)方法，参数为int:
+        Method m = String.class.getMethod("substring", int.class);
+        // 在s对象上调用该方法并获取结果:
+        String r = (String) m.invoke(s, 6);
+        // 打印调用结果:
+        System.out.println(r);
+    }
+}
+
+
 
 这里调用了getMethod获取substring函数，并通过反射调用在s字符串上。
 值得注意的是，若反射调用的方法是非public类，则需要添加一个 method.setAccessible(true)，之后再调用，其中method是通过getMethod()
